@@ -9,7 +9,7 @@ import Link from "next/link";
 export default function LandingHeader() {
   return (
     <header className="w-full h-20 bg-brand-primary flex justify-center items-center">
-      <div className="max-w-[1440px] w-full flex justify-between">
+      <div className="max-w-360 w-full flex justify-between">
         <div className="flex items-center space-x-2">
           <Image src={logo} alt="Bulldog Barket logo" width={32} height={32} />
           <span className="text-2xl text-white font-bold">Bulldog Barket</span>
@@ -20,7 +20,9 @@ export default function LandingHeader() {
             {navItems.map((item) => (
               <li key={item.title}>
                 <Link href={item.href}>
-                  <nav className="font-bold hover:text-brand-accent transition-colors duration-300">{item.title}</nav>
+                  <nav className="font-bold hover:text-brand-accent transition-colors duration-300">
+                    {item.title}
+                  </nav>
                 </Link>
               </li>
             ))}

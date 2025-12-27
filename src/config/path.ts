@@ -13,12 +13,23 @@ export const paths = {
     getHref: () => "/safety",
   },
 
+  termsOfService: {
+    getHref: () => "/terms-of-service",
+  },
+
   auth: {
     login: {
-      getHref: () => "/auth/login",
+      getHref: () => "/login",
     },
     signup: {
-      getHref: () => "/auth/signup",
+      getHref: () => "/signup",
     },
+    forgotPassword: {
+      getHref: () => "/forgot-password",
+    },
+  },
+
+  marketfeed: {
+    getHref: () => "/marketfeed",
   },
 };
