@@ -24,6 +24,9 @@ export const paths = {
     signup: {
       getHref: () => "/signup",
     },
+    forgotPassword: {
+      getHref: () => "/forgot-password",
+    },
   },
 
   marketfeed: {
