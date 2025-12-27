@@ -9,10 +9,13 @@ export const sen = Sen({
 });
 
 export const metadata: Metadata = {
-  title: "Bulldog Barket - The Nationalian Marketplace",
+  title: {
+    template: "%s | Bulldog Barket",
+    default: "Bulldog Barket - The Nationalian Marketplace",
+  },
   description: "A secure, peer-to-peer marketplace exclusively for National University students.",
   icons: {
-    icon: "/public/favicon.ico",
+    icon: "/publicfavicon.ico",
   },
 };
 
