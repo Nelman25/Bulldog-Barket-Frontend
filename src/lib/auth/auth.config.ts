@@ -4,7 +4,7 @@ import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { UserModel } from "../db/models/user.model";
 import { connectToDatabase } from "../db/mongoose";
-import { loginSchema } from "../validators/auth";
+import { loginSchema } from "../validators/auth.schema";
 import type { JWT } from "next-auth/jwt";
 
 export const { auth, handlers, signIn, signOut } = NextAuth({
