@@ -1,13 +1,12 @@
 "use server";
 
+import { UserModel } from "@/src/lib/db/models/user.model";
+import { connectToDatabase } from "@/src/lib/db/mongoose";
+import { signupSchema, type SignupInput } from "@/src/lib/validators/auth.schema";
+import { ActionResult } from "@/src/types/actions";
 import bcrypt from "bcryptjs";
-import { UserModel } from "../db/models/user.model";
-import { connectToDatabase } from "../db/mongoose";
-import { signupSchema, type SignupInput } from "../validators/auth";
 
-type SignupResult = { success: true } | { success: false; message: string };
-
-export async function signupAction(data: SignupInput): Promise<SignupResult> {
+export async function signupAction(data: SignupInput): Promise<ActionResult> {
   try {
     const validated = signupSchema.safeParse(data);
 
