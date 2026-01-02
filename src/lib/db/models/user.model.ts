@@ -2,7 +2,7 @@ import { NU_CAMPUSES } from "@/src/constants/campuses";
 import { NU_COURSES } from "@/src/constants/courses";
 import { NU_YEAR_LEVELS } from "@/src/constants/yearLevel";
 import { getRandomAdventurerAvatar } from "@/src/utils/dicebear";
-import mongoose, { model, Schema } from "mongoose";
+import mongoose, { HydratedDocument, InferSchemaType, model, Model, Schema } from "mongoose";
 
 const userSchema = new Schema(
   {
@@ -65,4 +65,6 @@ const userSchema = new Schema(
   { timestamps: true }
 );
 
-export const UserModel = mongoose.models.User || model("User", userSchema);
+type UserRaw = InferSchemaType<typeof userSchema>;
+export type IUser = HydratedDocument<UserRaw>;
+export const UserModel: Model<IUser> = mongoose.models.User || model("User", userSchema);
