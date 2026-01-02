@@ -1,0 +1,76 @@
+import { Listing } from "@/src/types/listing";
+import { ListingModel } from "../db/models/listing.model";
+import { ListingQuery } from "../validators/listing.schema";
+import { SavedListingModel } from "../db/models/savedListings.model";
+import { auth } from "../auth/auth.config";
+
+export async function getListings(options: ListingQuery): Promise<Listing[]> {
+  const { page, limit, sort } = options;
+  const skip = (page - 1) * limit;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const pipeline: any[] = [];
+
+  pipeline.push({
+    $addFields: {
+      upvotesCount: { $size: { $ifNull: ["$upvotes", []] } },
+      commentsCount: { $size: { $ifNull: ["$comments", []] } },
+    },
+  });
+
+  if (sort === "popular") {
+    pipeline.push({ $sort: { upvotesCount: -1, createdAt: -1 } });
+  } else {
+    pipeline.push({ $sort: { createdAt: -1 } });
+  }
+
+  pipeline.push({ $skip: skip });
+  pipeline.push({ $limit: limit });
+  pipeline.push(
+    {
+      $lookup: {
+        from: "users",
+        localField: "seller",
+        foreignField: "_id",
+        as: "seller",
+      },
+    },
+    { $unwind: "$seller" }
+  );
+  pipeline.push({
+    $project: {
+      _id: 0,
+      id: { $toString: "$_id" },
+      type: 1,
+      name: 1,
+      images: 1,
+      price: 1,
+      category: 1,
+      description: 1,
+      stocks: 1,
+      condition: 1,
+      createdAt: 1,
+      upvotesCount: 1,
+      commentsCount: 1,
+      seller: {
+        id: { $toString: "$seller._id" },
+        name: "$seller.name",
+        avatarUrl: "$seller.avatarUrl",
+        yearLevel: "$seller.yearLevel",
+        course: "$seller.course",
+        campus: "$seller.campus",
+        messengerLink: "$seller.socials.messengerLink",
+      },
+    },
+  });
+
+  const listings = await ListingModel.aggregate(pipeline);
+  return listings;
+}
+
+export async function getUserFavoriteListingIds() {
+  const session = await auth();
+  if (!session) throw new Error("Unauthorized");
+
+  const favoriteListings = await SavedListingModel.find({ buyer: session.user.id }).lean();
+  return favoriteListings.map((listing) => listing.listing);
+}
