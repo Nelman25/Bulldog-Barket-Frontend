@@ -33,7 +33,7 @@ export default function ListingCardBody({ listing }: { listing: Listing }) {
 
           <div className="grid grid-cols-3 gap-4 mt-3">
             <ListingActionButton listingId={listing.id} type={listing.type} />
-            <ContactSellerButton />
+            <ContactSellerButton link={listing.seller.messengerLink} />
           </div>
 
           <p className="text-xs text-gray-500 text-center mt-2">
