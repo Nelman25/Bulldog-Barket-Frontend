@@ -1,13 +1,20 @@
-import { CircleArrowDown, CircleArrowUp, MessageCircle } from "lucide-react";
+import { CircleArrowUp } from "lucide-react";
+import { IoShareSocialOutline } from "react-icons/io5";
+import { FaRegComment } from "react-icons/fa";
+import UpvoteButton from "./upvote-button";
 
 type ListingCardFooterProps = {
   upvotesCount: number;
   commentsCount: number;
+  isUpvoted: boolean;
+  listingId: string;
 };
 
 export default function ListingCardFooter({
   upvotesCount = 0,
   commentsCount = 0,
+  isUpvoted,
+  listingId,
 }: ListingCardFooterProps) {
   return (
     <div className="w-full border-t border-t-gray-300 text-xs">
@@ -16,7 +23,7 @@ export default function ListingCardFooter({
         <CommentsCount commentsCount={commentsCount} />
       </div>
 
-      <ListingActionButtons />
+      <ListingActionButtons isUpvoted={isUpvoted} listingId={listingId} />
     </div>
   );
 }
@@ -40,23 +47,30 @@ function UpvotesCount({ upvotesCount }: { upvotesCount: number }) {
   );
 }
 
-function ListingActionButtons() {
+function ListingActionButtons({ listingId, isUpvoted }: { listingId: string; isUpvoted: boolean }) {
   return (
     <div className="grid grid-cols-3">
-      <button className="flex items-center justify-center space-x-2 text-gray-500 mt-2 py-1">
-        <CircleArrowUp className="size-6" />
-        <span className="text-base">Upvote</span>
-      </button>
-
-      <button className="flex items-center justify-center space-x-2 text-gray-500 mt-2 py-1">
-        <CircleArrowDown className="size-6" />
-        <span className="text-base">Downvote</span>
-      </button>
-
-      <button className="flex items-center justify-center space-x-2 text-gray-500 mt-2 py-1">
-        <MessageCircle className="size-6" />
-        <span className="text-base">Comment</span>
-      </button>
+      <UpvoteButton listingId={listingId} isUpvoted={isUpvoted} />
+      <CommentButton />
+      <ShareButton />
     </div>
+  );
+}
+
+function CommentButton() {
+  return (
+    <button className="flex items-center justify-center space-x-2 text-gray-500 mt-2 py-1">
+      <FaRegComment className="size-6" />
+      <span className="text-base">Comment</span>
+    </button>
+  );
+}
+
+function ShareButton() {
+  return (
+    <button className="flex items-center justify-center space-x-2 text-gray-500 mt-2 py-1">
+      <IoShareSocialOutline className="size-6" />
+      <span className="text-base">Share</span>
+    </button>
   );
 }

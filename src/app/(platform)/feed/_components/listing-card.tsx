@@ -11,14 +11,22 @@ type ListingCardProps = {
 
 export default function ListingCard({ listing, isFavorite }: ListingCardProps) {
   const seller = listing.seller;
+  const { isUpvoted, id, createdAt, commentsCount, upvotesCount } = listing;
 
   return (
     <Card className="py-4 rounded-2xl bg-white shadow gap-4">
-      <ListingCardHeader listingId={listing.id} seller={seller} timestamp={listing.createdAt} isFavorite={isFavorite} />
+      <ListingCardHeader
+        listingId={id}
+        seller={seller}
+        timestamp={createdAt}
+        isFavorite={isFavorite}
+      />
       <ListingCardBody listing={listing} />
       <ListingCardFooter
-        commentsCount={listing.commentsCount}
-        upvotesCount={listing.upvotesCount}
+        commentsCount={commentsCount}
+        upvotesCount={upvotesCount}
+        isUpvoted={isUpvoted}
+        listingId={id}
       />
     </Card>
   );
