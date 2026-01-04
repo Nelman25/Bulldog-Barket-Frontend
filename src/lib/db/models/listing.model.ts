@@ -1,4 +1,4 @@
-import mongoose, { HydratedDocument, InferSchemaType, model, Schema, Types } from "mongoose";
+import mongoose, { HydratedDocument, InferSchemaType, Model, model, Schema, Types } from "mongoose";
 
 export const CommentSchema = new Schema({
   user: { type: Types.ObjectId, required: true, ref: "User" },
@@ -64,6 +64,12 @@ export const ListingSchema = new Schema(
   { timestamps: true }
 );
 
-type ListingRaw = InferSchemaType<typeof ListingSchema>;
+type ListingSchemaType = InferSchemaType<typeof ListingSchema>;
+interface ListingRaw extends ListingSchemaType {
+  _id: Types.ObjectId;
+  createdAt: Date;
+  updatedAt: Date;
+}
 export type IListing = HydratedDocument<ListingRaw>;
-export const ListingModel = mongoose.models.Listing || model("Listing", ListingSchema);
+export const ListingModel: Model<ListingRaw> =
+  mongoose.models.Listing || model("Listing", ListingSchema);

@@ -18,7 +18,12 @@ export const SavedListingSchema = new Schema(
 
 SavedListingSchema.index({ buyer: 1, listing: 1 }, { unique: true });
 
-type SavedListingRaw = InferSchemaType<typeof SavedListingSchema>;
+type SavedListingSchemaType = InferSchemaType<typeof SavedListingSchema>;
+interface SavedListingRaw extends SavedListingSchemaType {
+  _id: Types.ObjectId;
+  createdAt: Date;
+  updatedAt: Date;
+}
 export type ISavedListing = HydratedDocument<SavedListingRaw>;
-export const SavedListingModel: Model<ISavedListing> =
+export const SavedListingModel: Model<SavedListingRaw> =
   mongoose.models.SavedListing || model("SavedListing", SavedListingSchema);
