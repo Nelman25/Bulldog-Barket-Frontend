@@ -8,9 +8,8 @@ import { IoStorefrontOutline } from "react-icons/io5";
 
 export default async function FeedHeader({ user }: { user: User }) {
   return (
-    <header className="h-15 py-4 w-full bg-brand-primary">
+    <header className="h-15 py-4 w-full sticky top-0 right-0 z-20 bg-brand-primary">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
-        
         <div className="flex space-x-2 items-center">
           <IoStorefrontOutline className="text-brand-accent" size={24} />
           <h1 className="font-bold text-white text-xl">Bulldog Barket</h1>

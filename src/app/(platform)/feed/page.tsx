@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import FeedHeader from "./_components/feed-header";
 import ListingFeed from "./_components/listing-feed";
+import FeedComposer from "./_components/feed-composer";
+import FeedFilterButtons from "./_components/feed-filter-buttons";
 
 export const metadata: Metadata = {
   title: "Market Feed | Bulldog Barket",
@@ -29,18 +31,22 @@ export default async function MarketFeed(props: {
       <FeedHeader user={session.user} />
 
       <main className="max-w-7xl mx-auto grid grid-cols-12 gap-6 my-6 relative">
-        <aside className="w-full border rounded-lg bg-white p-4 col-span-3 sticky top-10 right-10">
+        <aside className="w-full border rounded-lg bg-white p-4 col-span-3 self-start sticky top-20 right-10 z-30">
           Quick Shortcuts
         </aside>
 
-        {/* NOTE: I NEED TO DISPLAY THIS WITH SUSPENSE AND LISTINGS SKELETONS */}
         <section className="col-span-6">
+          <FeedComposer user={session.user} />
+          <FeedFilterButtons />
+
           <Suspense fallback={<div>Loading listings...</div>}>
             <ListingFeed options={validatedParams.data} />
           </Suspense>
         </section>
 
-        <aside className="col-span-3 border p-4 rounded-lg bg-white">Top Sellers</aside>
+        <aside className="col-span-3 border p-4 rounded-lg bg-white self-start sticky top-20 right-10 z-30">
+          Top Sellers
+        </aside>
       </main>
     </div>
   );
