@@ -1,10 +1,26 @@
 import { Listing } from "@/src/types/listing";
-import { ListingModel } from "../db/models/listing.model";
-import { ListingQuery } from "../validators/listing.schema";
-import { SavedListingModel } from "../db/models/savedListings.model";
+import { Types } from "mongoose";
 import { auth } from "../auth/auth.config";
+import { ListingModel } from "../db/models/listing.model";
+import { SavedListingModel } from "../db/models/savedListings.model";
+import { connectToDatabase } from "../db/mongoose";
+import { ListingQuery } from "../validators/listing.schema";
 
 export async function getListings(options: ListingQuery): Promise<Listing[]> {
+  const session = await auth();
+
+  if (!session) {
+    throw new Error("Unauthorized");
+  }
+
+  if (!Types.ObjectId.isValid(session.user.id)) {
+    throw new Error("Invalid user ID");
+  }
+
+  const userId = new Types.ObjectId(session.user.id);
+
+  await connectToDatabase();
+
   const { page, limit, sort } = options;
   const skip = (page - 1) * limit;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -14,6 +30,7 @@ export async function getListings(options: ListingQuery): Promise<Listing[]> {
     $addFields: {
       upvotesCount: { $size: { $ifNull: ["$upvotes", []] } },
       commentsCount: { $size: { $ifNull: ["$comments", []] } },
+      isUpvoted: { $in: [userId, "$upvotes"] },
     },
   });
 
@@ -51,6 +68,7 @@ export async function getListings(options: ListingQuery): Promise<Listing[]> {
       createdAt: 1,
       upvotesCount: 1,
       commentsCount: 1,
+      isUpvoted: 1,
       seller: {
         id: { $toString: "$seller._id" },
         name: "$seller.name",
@@ -70,6 +88,8 @@ export async function getListings(options: ListingQuery): Promise<Listing[]> {
 export async function getUserFavoriteListingIds() {
   const session = await auth();
   if (!session) throw new Error("Unauthorized");
+
+  await connectToDatabase();
 
   const favoriteListings = await SavedListingModel.find({ buyer: session.user.id }).lean();
   return favoriteListings.map((listing) => listing.listing);
