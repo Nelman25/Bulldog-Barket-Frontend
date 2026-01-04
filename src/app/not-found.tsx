@@ -8,9 +8,12 @@ export default function NotFound() {
       <Image src={notFoundBulldog} alt="not found bulldog" height={124} width={124} />
 
       <h1 className="mb-2 text-6xl font-extrabold text-nu-blue dark:text-white">404</h1>
-      <h2 className="mb-4 text-2xl font-bold text-gray-800 dark:text-gray-200">You're barking up the wrong tree!</h2>
+      <h2 className="mb-4 text-2xl font-bold text-gray-800 dark:text-gray-200">
+        You're barking up the wrong tree!
+      </h2>
       <p className="mb-8 max-w-md text-gray-600 dark:text-gray-400">
-        The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+        The page you are looking for might have been removed, had its name changed, or is
+        temporarily unavailable.
       </p>
 
       <div className="flex flex-col gap-3 sm:flex-row">
@@ -21,7 +24,7 @@ export default function NotFound() {
           Return Home
         </Link>
         <Link
-          href="/marketfeed"
+          href="/feed"
           className="rounded-xl border border-gray-300 bg-white px-6 py-3 font-bold text-gray-700 transition hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
         >
           Browse Market

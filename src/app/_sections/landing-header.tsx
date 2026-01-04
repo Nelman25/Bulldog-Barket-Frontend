@@ -1,17 +1,16 @@
-import logo from "@/public/logo.svg";
 import ThemeButton from "@/src/components/ThemeButton";
 import { Button } from "@/src/components/ui/button";
 import { paths } from "@/src/config/path";
 import { navItems } from "@/src/constants/navItems";
-import Image from "next/image";
 import Link from "next/link";
+import { IoStorefrontOutline } from "react-icons/io5";
 
 export default function LandingHeader() {
   return (
     <header className="w-full h-20 bg-brand-primary flex justify-center items-center">
       <div className="max-w-360 w-full flex justify-between">
         <div className="flex items-center space-x-2">
-          <Image src={logo} alt="Bulldog Barket logo" width={32} height={32} />
+          <IoStorefrontOutline className="text-brand-accent" size={32} />
           <span className="text-2xl text-white font-bold">Bulldog Barket</span>
         </div>
 

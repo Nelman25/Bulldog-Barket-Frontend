@@ -22,5 +22,6 @@ export interface Listing {
   createdAt: Date;
   upvotesCount: number;
   commentsCount: number;
+  isUpvoted: boolean;
   seller: ListingSeller;
 }
