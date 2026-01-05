@@ -4,8 +4,8 @@ import { Badge } from "@/src/components/ui/badge";
 import { Listing } from "@/src/types/listing";
 import { PhilippinePeso } from "lucide-react";
 import ContactSellerButton from "./contact-seller-button";
-import ListingActionButton from "./listing-action-button";
 import ListingDescription from "./listing-description";
+import OrderNowModal from "./order-modal";
 
 export default function ListingCardBody({ listing }: { listing: Listing }) {
   const { description } = listing;
@@ -32,7 +32,12 @@ export default function ListingCardBody({ listing }: { listing: Listing }) {
           <h1 className="text-lg font-bold text-black">{listing.name}</h1>
 
           <div className="grid grid-cols-3 gap-4 mt-3">
-            <ListingActionButton listingId={listing.id} type={listing.type} />
+            <OrderNowModal
+              listingId={listing.id}
+              itemName={listing.name}
+              price={listing.price}
+              stock={listing.stocks}
+            />
             <ContactSellerButton link={listing.seller.messengerLink} />
           </div>
 
