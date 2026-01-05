@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Sen } from "next/font/google";
+import { Toaster } from "../components/ui/sonner";
 import "../styles/globals.css";
 
 export const sen = Sen({
@@ -26,7 +27,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${sen.className} antialiased`}>{children}</body>
+      <body className={`${sen.className} antialiased`}>
+        <main>{children}</main>
+        <Toaster />
+      </body>
     </html>
   );
 }
