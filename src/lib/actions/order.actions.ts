@@ -18,7 +18,6 @@ export async function createOrderAction(rawOrder: unknown): Promise<ActionResult
 
   const parsed = createOrderSchema.safeParse(rawOrder);
   if (!parsed.success) {
-    console.log("[ERROR]", parsed.error);
     return { success: false, message: "Invalid input" };
   }
 

@@ -67,8 +67,6 @@ export default function OrderForm({
 
   const onSubmit = (data: CreateOrderInput) => {
     startTransition(async () => {
-      console.log("[ORDER]", data);
-
       const result = await createOrderAction(data);
 
       if (result.success) {
