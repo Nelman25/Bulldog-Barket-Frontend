@@ -6,6 +6,7 @@ import { PhilippinePeso } from "lucide-react";
 import ContactSellerButton from "./contact-seller-button";
 import ListingDescription from "./listing-description";
 import OrderNowModal from "./order-modal";
+import RequestItemModal from "./request-item-modal";
 
 export default function ListingCardBody({ listing }: { listing: Listing }) {
   const { description } = listing;
@@ -32,12 +33,21 @@ export default function ListingCardBody({ listing }: { listing: Listing }) {
           <h1 className="text-lg font-bold text-black">{listing.name}</h1>
 
           <div className="grid grid-cols-3 gap-4 mt-3">
-            <OrderNowModal
-              listingId={listing.id}
-              itemName={listing.name}
-              price={listing.price}
-              stock={listing.stocks}
-            />
+            {listing.type === "single" && (
+              <RequestItemModal
+                listingId={listing.id}
+                itemName={listing.name}
+                sellerName={listing.seller.name}
+              />
+            )}
+            {listing.type === "bulk" && (
+              <OrderNowModal
+                listingId={listing.id}
+                itemName={listing.name}
+                price={listing.price}
+                stock={listing.stocks}
+              />
+            )}
             <ContactSellerButton link={listing.seller.messengerLink} />
           </div>
 
