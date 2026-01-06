@@ -24,7 +24,7 @@ import { NU_CAMPUSES } from "@/src/constants/campuses";
 import { NU_COURSES } from "@/src/constants/courses";
 import { NU_YEAR_LEVELS } from "@/src/constants/yearLevel";
 import { signupAction } from "@/src/lib/actions/auth.actions";
-import { SignupInput, signupSchema } from "@/src/lib/validators/auth";
+import { SignupInput, signupSchema } from "@/src/lib/validators/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IdCard, Landmark, LockKeyhole, UserRound } from "lucide-react";
 import { signIn } from "next-auth/react";

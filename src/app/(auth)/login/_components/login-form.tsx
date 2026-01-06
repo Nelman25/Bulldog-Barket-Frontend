@@ -12,7 +12,7 @@ import {
 } from "@/src/components/ui/field";
 import { Input } from "@/src/components/ui/input";
 import { paths } from "@/src/config/path";
-import { LoginInput, loginSchema } from "@/src/lib/validators/auth";
+import { LoginInput, loginSchema } from "@/src/lib/validators/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IdCard, LockKeyhole } from "lucide-react";
 import { signIn } from "next-auth/react";

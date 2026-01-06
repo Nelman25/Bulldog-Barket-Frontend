@@ -30,6 +30,6 @@ export const paths = {
   },
 
   marketfeed: {
-    getHref: () => "/marketfeed",
+    getHref: () => "/feed",
   },
 };
