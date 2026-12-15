@@ -1,4 +1,4 @@
-import { Listing } from "@/src/types/listing";
+import { Listing, ListingWithPopulatedComments } from "@/src/types/listing";
 import { Types } from "mongoose";
 import { auth } from "../auth/auth.config";
 import { ListingModel } from "../db/models/listing.model";
@@ -93,4 +93,50 @@ export async function getUserFavoriteListingIds() {
 
   const favoriteListings = await SavedListingModel.find({ buyer: session.user.id }).lean();
   return favoriteListings.map((listing) => listing.listing);
+}
+
+export async function getComments(listingId: string) {
+  const session = await auth();
+  if (!session) throw new Error("Unauthorized");
+
+  await connectToDatabase();
+
+  const listing = await ListingModel.findById(listingId)
+    .select("comments seller")
+    .populate("comments.user", "name studentNumber course yearLevel campus avatarUrl")
+    .lean<ListingWithPopulatedComments | null>();
+
+  if (!listing) {
+    throw new Error("Listing not found.");
+  }
+
+  console.log("[<LISTING />]: Logging listing\n", listing);
+
+  const comments = listing.comments;
+  const sellerId = listing.seller.toString();
+
+  if (!comments) {
+    return [];
+  }
+
+  console.log("[<COMMENT />]: Logging comments\n", comments);
+
+  const commentsWithSellerId = comments.map((comment) => {
+    return {
+      // id: comment._id.toString(),
+      message: comment.message,
+      createdAt: comment.createdAt,
+      isSeller: comment.user._id.toString() === sellerId,
+      user: {
+        id: comment.user._id.toString(),
+        name: comment.user.name,
+        avatarUrl: comment.user.avatarUrl,
+        course: comment.user.course,
+        yearLevel: comment.user.yearLevel,
+        campus: comment.user.campus,
+      },
+    };
+  });
+
+  return commentsWithSellerId;
 }

@@ -27,6 +27,7 @@ export default function ListingCard({ listing, isFavorite }: ListingCardProps) {
         upvotesCount={upvotesCount}
         isUpvoted={isUpvoted}
         listingId={id}
+        itemName={listing.name}
       />
     </Card>
   );

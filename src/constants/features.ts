@@ -7,7 +7,7 @@ type Feature = {
   title: string;
   description: string;
 };
-
+  
 export const FEATURES: Feature[] = [
   {
     icon: StudentID,

@@ -2,12 +2,14 @@ import { CircleArrowUp } from "lucide-react";
 import { IoShareSocialOutline } from "react-icons/io5";
 import { FaRegComment } from "react-icons/fa";
 import UpvoteButton from "./upvote-button";
+import CommentsModal from "./comments-modal";
 
 type ListingCardFooterProps = {
   upvotesCount: number;
   commentsCount: number;
   isUpvoted: boolean;
   listingId: string;
+  itemName: string;
 };
 
 export default function ListingCardFooter({
@@ -15,6 +17,7 @@ export default function ListingCardFooter({
   commentsCount = 0,
   isUpvoted,
   listingId,
+  itemName,
 }: ListingCardFooterProps) {
   return (
     <div className="w-full border-t border-t-gray-300 text-xs">
@@ -23,7 +26,12 @@ export default function ListingCardFooter({
         <CommentsCount commentsCount={commentsCount} />
       </div>
 
-      <ListingActionButtons isUpvoted={isUpvoted} listingId={listingId} />
+      <ListingActionButtons
+        isUpvoted={isUpvoted}
+        listingId={listingId}
+        commentsCount={commentsCount}
+        itemName={itemName}
+      />
     </div>
   );
 }
@@ -47,22 +55,23 @@ function UpvotesCount({ upvotesCount }: { upvotesCount: number }) {
   );
 }
 
-function ListingActionButtons({ listingId, isUpvoted }: { listingId: string; isUpvoted: boolean }) {
+function ListingActionButtons({
+  listingId,
+  isUpvoted,
+  commentsCount,
+  itemName,
+}: {
+  listingId: string;
+  isUpvoted: boolean;
+  commentsCount: number;
+  itemName: string;
+}) {
   return (
     <div className="grid grid-cols-3">
       <UpvoteButton listingId={listingId} isUpvoted={isUpvoted} />
-      <CommentButton />
+      <CommentsModal listingId={listingId} commentsCount={commentsCount} itemName={itemName} />
       <ShareButton />
     </div>
-  );
-}
-
-function CommentButton() {
-  return (
-    <button className="flex items-center justify-center space-x-2 text-gray-500 mt-2 py-1">
-      <FaRegComment className="size-6" />
-      <span className="text-base">Comment</span>
-    </button>
   );
 }
 

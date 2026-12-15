@@ -14,7 +14,7 @@ export const signupSchema = z.object({
     .string()
     .regex(
       /^\d{4}-\d{5,7}$/,
-      "Student number must be in the format YYYY-NNNNN (5-7 digits after dash)"
+      "Student number must be in the format YYYY-NNNNN (5-7 digits after dash)",
     ),
   course: z.enum(NU_COURSES),
   yearLevel: z.enum(NU_YEAR_LEVELS),

@@ -1,3 +1,6 @@
+import { Types } from "mongoose";
+import { Comment } from "./comment";
+
 export type ListingType = "single" | "bulk";
 
 export interface ListingSeller {
@@ -24,4 +27,10 @@ export interface Listing {
   commentsCount: number;
   isUpvoted: boolean;
   seller: ListingSeller;
+}
+
+export interface ListingWithPopulatedComments {
+  _id: Types.ObjectId;
+  seller: Types.ObjectId;
+  comments: Comment[];
 }
